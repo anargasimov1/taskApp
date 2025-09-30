@@ -1,27 +1,31 @@
 import { View, StyleSheet, TouchableOpacity } from "react-native";
 import { Card, Text, Button } from "react-native-paper";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { TaskContext } from '../contex/taskContext';
 import { Ionicons } from "@expo/vector-icons";
 
 
 export const TaskDetailScreen = ({ navigation, route }) => {
 
-    const { deleteTask, tasks } = useContext(TaskContext);
+
+    const { deleteTask, findTaskById } = useContext(TaskContext);
     const { id } = route.params;
+    const task = findTaskById(id);
+
+    console.log(task);
 
     return (
         <View style={styles.container}>
             <Card style={styles.card}>
                 <Card.Content>
-                    <Text variant="titleLarge">{tasks[0].title}</Text>
-                    <Text variant="bodyMedium">{tasks[0].desc}</Text>
-                    <Text variant="bodySmall">Date: {tasks[0].date}</Text>
-                    <Text variant="bodySmall">Location: {tasks[0].location}</Text>
-                    <Text variant="bodySmall">Status: {tasks[0].status}</Text>
+                    <Text variant="titleLarge">{task.title}</Text>
+                    <Text variant="bodyMedium">{task.description}</Text>
+                    <Text variant="bodySmall">Date: {task.date}</Text>
+                    <Text variant="bodySmall">Location: {task.location}</Text>
+                    <Text variant="bodySmall">Status: {task.status} </Text>
                 </Card.Content>
-                <TouchableOpacity onPress={deleteTask(id)}>
-                    <Ionicons name="trash" size={30} color="red" style={{ position: 'absolute', top: 10, right: 10 }} />
+                <TouchableOpacity onPress={() => deleteTask(887635)}>
+                    <Ionicons name="trash" size={30} color="red" style={{ position: 'absolute', bottom:90, right: -5 }} />
                 </TouchableOpacity>
             </Card>
 
@@ -47,7 +51,7 @@ const styles = StyleSheet.create({
         borderRadius: 12
     },
     button: {
-        marginTop: 20,
+        marginTop: 2,
         borderRadius: 8
     },
 });

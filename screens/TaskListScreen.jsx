@@ -1,4 +1,4 @@
-import { View, FlatList, StyleSheet } from "react-native";
+import { View, FlatList, StyleSheet, TouchableOpacity } from "react-native";
 import { Button, Card, Text, TextInput } from "react-native-paper";
 import { useState, useContext } from "react";
 import { TaskContext } from "../contex/taskContext";
@@ -7,6 +7,8 @@ export const TaskListScreen = ({ navigation }) => {
 
     const { tasks } = useContext(TaskContext);
     const [query, setQuery] = useState("");
+
+    const filteredTasks = tasks.filter(task => task.title.toLowerCase().includes(query.toLowerCase()));
 
     return (
         <View style={styles.container}>
@@ -30,20 +32,23 @@ export const TaskListScreen = ({ navigation }) => {
 
 
             <FlatList
-                data={tasks}
+                data={filteredTasks}
                 keyExtractor={(item) => item.id}
+                showsVerticalScrollIndicator={false}
                 renderItem={({ item }) => (
-                    <Card
-                        style={styles.card}
-                        onPress={() => navigation.navigate("Detail", { id: item.id })}
-                    >
-                        <Card.Content>
-                            <Text style={styles.title} variant="headlineSmall">{item.title}</Text>
-                            <Text style={styles.date} variant="bodySmall">{item.date}</Text>
-                            <Text style={styles.status} variant="bodySmall">Status: {item.status}</Text>
-                        </Card.Content>
+                    <TouchableOpacity onPress={() => navigation.navigate("Detail", { id: item.id })}>
+                        <Card
+                            style={styles.card}
 
-                    </Card>
+                        >
+                            <Card.Content>
+                                <Text style={styles.title} variant="headlineSmall">{item.title}</Text>
+                                <Text style={styles.date} variant="bodySmall">{item.date}</Text>
+                                <Text style={styles.status} variant="bodySmall">Status: {item.status}</Text>
+                            </Card.Content>
+
+                        </Card>
+                    </TouchableOpacity>
                 )}
             />
         </View>

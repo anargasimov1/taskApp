@@ -7,7 +7,6 @@ import { TaskContext } from '../contex/taskContext';
 export const AddTaskScreen = ({ navigation }) => {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
-  const [date, setDate] = useState("");
   const [location, setLocation] = useState("");
 
 
@@ -18,7 +17,7 @@ export const AddTaskScreen = ({ navigation }) => {
       alert("Please enter a task title.");
       return
     }
-    const newTask = { title, description: desc, date, location, status: "In Progress" };
+    const newTask = { title, description: desc, location, status: "In Progress" };
     addTask(newTask);
     navigation.goBack();
 
@@ -42,13 +41,7 @@ export const AddTaskScreen = ({ navigation }) => {
         value={desc}
         onChangeText={setDesc}
       />
-      <TextInput
-        label="Date & Time"
-        mode="outlined"
-        style={styles.input}
-        value={date}
-        onChangeText={setDate}
-      />
+     
       <TextInput
         label="Location"
         mode="outlined"
